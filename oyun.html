@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARS EXPLORATION MISSION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-root">
+        <header class="topbar">
+            <div class="title">
+                <span>NASA</span> MARS EXPLORATION MISSION
+                <a href="index.html" class="home-link">Home Page</a>
+            </div>
+            <div class="stats">
+                <div class="stat"><span class="label">Score</span><span class="value" id="score">0</span></div>
+                <div class="stat"><span class="label">Time</span><span class="value" id="timer">01:00</span></div>
+                <div class="stat"><span class="label">Scanned</span><span class="value" id="scanned">0</span></div>
+                <div class="stat"><span class="label">Target</span><span class="value" id="target">0</span></div>
+                <div class="stat"><span class="label">Correct</span><span class="value" id="quiz-correct">0</span></div>
+                <div class="stat"><span class="label">Wrong</span><span class="value" id="quiz-wrong">0</span></div>
+            </div>
+        </header>
+
+        <main class="playfield">
+            <img id="play-logo" class="play-logo" src="img/logo.png" alt="Game Logo" />
+            <button id="fs-btn" class="fs-btn" title="Full Screen">⛶</button>
+            <button id="bg-btn" class="bg-btn" title="Background">BG</button>
+            <button id="score-btn" class="score-btn" title="Scoreboard">🏆</button>
+            <div id="bg-panel" class="bg-panel hidden">
+                <label for="bg-url">Image URL</label>
+                <input id="bg-url" type="text" placeholder="https://..." />
+                <div class="row">
+                    <button id="bg-apply">Apply</button>
+                    <button id="bg-reset">Reset</button>
+                </div>
+                <div class="bg-samples">
+                    <div class="samples-title">NASA Examples</div>
+                    <div id="bg-samples-grid" class="samples-grid"></div>
+                </div>
+            </div>
+            <canvas id="game-canvas" width="1024" height="576"></canvas>
+
+            
+
+            <div class="mini-log" id="mission-log"></div>
+
+            <button class="edu-toggle" id="edu-toggle" title="Education Panel">⌘</button>
+            <aside class="edu-panel hidden" id="edu-panel">
+                <button class="close" id="edu-close">×</button>
+                <div class="edu-tabs">
+                    <button data-tab="mars" class="active">Mars</button>
+                    <button data-tab="rover">Rover</button>
+                    <button data-tab="cameras">Cameras</button>
+                </div>
+                <div class="edu-content">
+                    <section data-content="mars" class="active">
+                        <h3>About Mars</h3>
+                        <ul id="edu-mars-list"></ul>
+                    </section>
+                    <section data-content="rover">
+                        <h3>Perseverance / Curiosity</h3>
+                        <ul id="edu-rover-list"></ul>
+                    </section>
+                    <section data-content="cameras">
+                        <h3>Camera Systems</h3>
+                        <ul id="edu-cam-list"></ul>
+                    </section>
+                </div>
+            </aside>
+
+            <div class="overlay hidden" id="pause-overlay">
+                <div class="overlay-card">
+                    <h2>Paused</h2>
+                    <p>Press Esc key to continue.</p>
+                    <button id="resume-btn">Continue</button>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="gameover-overlay">
+                <div class="overlay-card">
+                    <h2>Mission Complete</h2>
+                    <p id="gameover-text"></p>
+                    <div class="save-score">
+                        <label for="player-name">Your Name:</label>
+                        <input id="player-name" type="text" maxlength="20" placeholder="Mars Explorer" />
+                        <button id="save-score-btn">Save Score</button>
+                    </div>
+                    <div class="actions">
+                        <button id="restart-btn">Restart</button>
+                        <button id="open-scores-btn">Scoreboard</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="photo-modal">
+                <div class="overlay-card photo">
+                    <button class="close" id="photo-close">×</button>
+                    <img id="photo-img" alt="Mars Photo" />
+                    <div class="meta" id="photo-meta"></div>
+                    <div class="meta" id="photo-edu"></div>
+                </div>
+            </div>
+
+            <div id="toast" class="toast hidden"></div>
+
+            <div class="overlay hidden" id="quiz-overlay">
+                <div class="overlay-card">
+                    <h2>Mini Quiz</h2>
+                    <p id="quiz-question"></p>
+                    <div id="quiz-options" class="quiz-options"></div>
+                    <div class="actions">
+                        <button id="quiz-skip">Skip</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overlay" id="tutorial-overlay">
+                <div class="overlay-card tutorial">
+                    <img src="img/logo.png" alt="Game Logo" class="splash-logo" />
+                    <div class="astro-guide center">
+                        <img src="img/player.png" alt="Astronaut" class="astro-avatar" />
+                        <div class="speech-bubble large">
+                            <div class="speech-text" id="speech-text">Hello! I'm your mission astronaut. I'll give you brief information before starting the Mars exploration mission.</div>
+                            <div class="speech-actions">
+                                <button id="speech-next">Next →</button>
+                            </div>
+                        </div>
+                    </div>
+                    <h2>Mission Training</h2>
+                    <p>A brief training before starting the Mars exploration mission:</p>
+                    <div class="edu-tabs tut-tabs">
+                        <button data-tab="mars" class="active">Mars</button>
+                        <button data-tab="rover">Rover</button>
+                        <button data-tab="cameras">Cameras</button>
+                    </div>
+                    <div class="edu-content tut-content">
+                        <section data-content="mars" class="active">
+                            <ul id="tut-mars-list"></ul>
+                        </section>
+                        <section data-content="rover">
+                            <ul id="tut-rover-list"></ul>
+                        </section>
+                        <section data-content="cameras">
+                            <ul id="tut-cam-list"></ul>
+                        </section>
+                    </div>
+                    <div class="actions" style="margin-top:12px;">
+                        <button id="start-mission">Begin Mission</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback-flash" class="flash hidden"></div>
+
+            <div id="score-panel" class="score-panel hidden">
+                <div class="panel-head">
+                    <h3>Leaderboard</h3>
+                    <button id="score-close" class="close">×</button>
+                </div>
+                <ol id="score-list" class="score-list"></ol>
+            </div>
+        </main>
+
+        <footer class="bottombar">
+            <div class="brand">Perseverance assistant AI simulation</div>
+            <div class="api">Data: NASA Mars Rover Photos API</div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Mars Exploration Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body.intro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            background: radial-gradient(1200px 600px at 70% -10%, #1a2636 0%, #0b0f14 55%, #070a0f 100%);
+        }
+        
+        .intro-container {
+            max-width: 800px;
+            padding: 40px;
+        }
+        
+        .intro-logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 8px 24px rgba(255, 107, 53, .3));
+        }
+        
+        .intro-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,.3);
+        }
+        
+        .intro-title span {
+            color: var(--accent);
+        }
+        
+        .intro-subtitle {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        
+        .intro-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .intro-btn {
+            background: linear-gradient(135deg, var(--panel) 0%, #0c121b 100%);
+            border: 2px solid var(--accent);
+            color: var(--text);
+            padding: 24px 20px;
+            border-radius: 16px;
+            font-family: 'Oxanium', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.3);
+        }
+        
+        .intro-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(255, 107, 53, .2);
+            border-color: var(--accent-2);
+        }
+        
+        .intro-btn.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-color: #4a5563;
+        }
+        
+        .intro-btn.disabled:hover {
+            transform: none;
+            box-shadow: 0 8px 24px rgba(0,0,0,.3);
+            border-color: #4a5563;
+        }
+        
+        .intro-btn-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .intro-btn-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .intro-btn-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+        
+        .coming-soon {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coming-soon::after {
+            content: "COMING SOON";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 0 12px 0 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        @media (max-width: 768px) {
+            .intro-container {
+                padding: 20px;
+            }
+            
+            .intro-title {
+                font-size: 2rem;
+            }
+            
+            .intro-subtitle {
+                font-size: 1rem;
+            }
+            
+            .intro-buttons {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .intro-btn {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body class="intro">
+    <div class="intro-container">
+        <img src="img/logo.png" alt="NASA Mars Exploration" class="intro-logo" />
+        <h1 class="intro-title">
+            <span>NASA</span> MARS EXPLORATION CENTER
+        </h1>
+        <p class="intro-subtitle">
+            Explore the planet Mars, participate in quizzes and experience the excitement of space exploration.
+        </p>
+        
+        <div class="intro-buttons">
+            <a href="oyun.html" class="intro-btn">
+                <div class="intro-btn-icon">🚀</div>
+                <div class="intro-btn-title">Mars Exploration Game</div>
+                <div class="intro-btn-desc">
+                    Navigate the Mars surface with the Rover, scan photos and complete missions.
+                </div>
+            </a>
+            
+            <a href="quiz.html" class="intro-btn">
+                <div class="intro-btn-icon">🧠</div>
+                <div class="intro-btn-title">Knowledge Quiz</div>
+                <div class="intro-btn-desc">
+                    Guess cameras from Mars photos and build your card collection.
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+
+<script>
+    // No script needed anymore
+</script>
+</html>

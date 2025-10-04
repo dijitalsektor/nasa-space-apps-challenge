@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Knowledge Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body.quiz {
+            background: radial-gradient(1200px 600px at 70% -10%, #1a2636 0%, #0b0f14 55%, #070a0f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-header {
+            background: linear-gradient(180deg, #111823 0%, #0c121b 100%);
+            border-bottom: 1px solid #1c2634;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quiz-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text);
+        }
+
+        .quiz-title span {
+            color: var(--accent);
+        }
+
+        .quiz-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .quiz-main {
+            display: grid;
+            gap: 20px;
+        }
+
+        .quiz-header-mini {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-header-mini h2 {
+            color: var(--text);
+            margin: 0 0 8px 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .quiz-header-mini p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+
+        .game-area {
+            background: var(--panel);
+            border: 1px solid #1d2a3c;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .photo-container {
+            max-width: 100%;
+            max-height: 400px;
+            max-width: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #1d2a3c;
+        }
+
+        .game-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .game-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .camera-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .camera-btn {
+            background: #0e1520;
+            border: 1px solid #1d2a3c;
+
+
+            color: var(--text);
+            padding: 16px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .camera-btn:hover {
+            border-color: var(--accent-2);
+            background: rgba(0, 209, 255, .1);
+        }
+
+        .camera-btn.correct {
+            border-color: #1fdc7a;
+            background: rgba(31, 220, 122, .2);
+            color: #1fdc7a;
+        }
+
+        .camera-btn.wrong {
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, .2);
+            color: #ff6b35;
+        }
+
+        .collection-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .collect-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 1;
+            font-family: 'Oxanium', sans-serif;
+        }
+
+        .collect-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .collect-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .quiz-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stats-panel {
+            background: var(--panel);
+            border: 1px solid #1d2a3c;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .stats-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--muted);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .collection-panel {
+            background: var(--panel);
+            border: 1px solid #1d2a3c;
+            border-radius: 12px;
+            padding: 16px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .collection-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .camera-cards {
+            display: grid;
+            gap: 8px;
+        }
+
+        .camera-card {
+            background: #0e1520;
+            border: 1px solid #1d2a3c;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+
+        .camera-card.collected {
+            border-color: var(--accent);
+            background: rgba(255, 107, 53, .1);
+        }
+
+        .camera-card.count {
+            background: rgba(0, 209, 255, .1);
+            border-color: var(--accent-2);
+        }
+
+        .photo-info {
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .back-btn {
+            background: rgba(14,21,32,.82);
+            border: 1px solid #1d2a3c;
+            color: var(--text);
+            padding: 8px 12px;
+            //width: 100px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Oxanium', sans-serif;
+            font-weight: 600;
+        }
+
+        .game-loading {
+            font-size: 1.2rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .correct-feedback {
+            animation: pulse 0.6s ease-out;
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+        @media (max-width: 768px) {
+            .quiz-container {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 16px;
+            }
+            
+            .quiz-mode-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .camera-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-container {
+                max-height: 300px;
+                max-width: 350px;
+            }
+            
+            .game-area {
+                min-height: 450px;
+            }
+        }
+    </style>
+</head>
+<body class="quiz">
+    <header class="quiz-header">
+        <h1 class="quiz-title">
+            🚀 <span>NASA</span> Mars Knowledge Quiz
+        </h1>
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            ← Home Page
+        </button>
+    </header>
+
+    <main class="quiz-container">
+        <div class="quiz-main">
+            <div class="quiz-header-mini">
+                <h2>📸 Which Camera Game</h2>
+                <p>Look at Mars photos and guess which camera took them!</p>
+            </div>
+
+            <div class="game-area" id="game-area">
+                <div class="game-loading">Loading Martian Photo...</div>
+            </div>
+        </div>
+
+        <div class="quiz-sidebar">
+            <div class="stats-panel">
+                <div class="stats-title">📊 Statistics</div>
+                <div class="stat-item">
+                    <span>Score:</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Correct Guesses:</span>
+                    <span class="stat-value" id="correct-guesses">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Wrong Guesses:</span>
+                    <span class="stat-value" id="wrong-guesses">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Total Games:</span>
+                    <span class="stat-value" id="total-games">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Success Rate:</span>
+                    <span class="stat-value" id="success-rate">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span>Time Remaining:</span>
+                    <span class="stat-value" id="time-remaining">60s</span>
+                </div>
+                <div class="stat-item">
+                    <span>Questions Remaining:</span>
+                    <span class="stat-value" id="questions-remaining">10</span>
+                </div>
+            </div>
+
+            <div class="collection-panel">
+                <div class="collection-title">🏆 Achievements</div>
+                <div class="achievements" id="achievements">
+                    <div style="color:var(--muted); text-align:center;">No achievements yet</div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button id="start-game-btn" class="collect-btn">🚀 Start Game</button>
+                    <button id="leaderboard-btn" class="collect-btn" style="background:var(--accent-2);">📊 Leaderboard</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Game State
+        const gameState = {
+            score: 0,
+            correctGuesses: 0,
+            wrongGuesses: 0,
+            totalGames: 0,
+            currentPhoto: null,
+            currentOptions: [],
+            isLoading: false,
+            gameStarted: false,
+            timeRemaining: 60,
+            questionsRemaining: 10,
+            gameEnded: false
+        };
+
+        // API URLs for random photos from different days
+        const API_URLS = [
+            "https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1000&api_key=puIlu3RFFU0AlWaYQ0I1LguxQXmuh4x4eLhagXE3",
+            "https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=999&api_key=puIlu3RFFU0AlWaYQ0I1LguxQXmuh4x4eLhagXE3",
+            "https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1001&api_key=puIlu3RFFU0AlWaYQ0I1LguxQXmuh4x4eLhagXE3",
+            "https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=998&api_key=puIlu3RFFU0AlWaYQ0I1LguxQXmuh4x4eLhagXE3"
+        ];
+
+        // Camera names (for quiz options)
+        const CAMERA_NAMES = {
+            FHAZ: "Front Hazard Avoidance Camera",
+            RHAZ: "Rear Hazard Avoidance Camera", 
+            MAST: "Mast Camera",
+            CHEMCAM: "Chemistry and Camera Complex",
+            MAHLI: "Mars Hand Lens Imager",
+            MARDI: "Mars Descent Imager",
+            NAVCAM: "Navigation Camera"
+        };
+
+        // Initialize game
+        function initGame() {
+            setupEventListeners();
+            loadGameData();
+            loadRandomPhoto();
+        }
+
+        let gameTimer = null;
+
+        function setupEventListeners() {
+            // Camera buttons event delegation
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('camera-btn') && gameState.gameStarted && !gameState.gameEnded) {
+                    handleGuess(e.target.textContent);
+                }
+            });
+
+            // Start game button
+            document.getElementById('start-game-btn').addEventListener('click', startGame);
+            
+            // Leaderboard button
+            document.getElementById('leaderboard-btn').addEventListener('click', showLeaderboard);
+        }
+
+
+        function startGame() {
+            gameState.gameStarted = true;
+            gameState.gameEnded = false;
+            gameState.timeRemaining = 60;
+            gameState.questionsRemaining = 10;
+            gameState.score = 0;
+            gameState.correctGuesses = 0;
+            gameState.wrongGuesses = 0;
+            gameState.totalGames = 0;
+            
+            document.getElementById('start-game-btn').textContent = '♻️ Restart';
+            updateStats();
+            loadRandomPhoto();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (gameTimer) clearInterval(gameTimer);
+            
+            gameTimer = setInterval(() => {
+                gameState.timeRemaining--;
+                updateStats();
+                
+                if (gameState.timeRemaining <= 0 || gameState.questionsRemaining <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function endGame() {
+            gameState.gameEnded = true;
+            if (gameTimer) clearInterval(gameTimer);
+            
+            // Save score
+            saveScoreToLeaderboard();
+            
+            // Show result modal
+            showGameOverModal();
+        }
+
+        function showGameOverModal() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: var(--panel);
+                border: 2px solid var(--accent);
+                border-radius: 16px;
+                padding: 30px;
+                max-width: 500px;
+                text-align: center;
+                color: var(--text);
+                font-family: 'Oxanium', sans-serif;
+            `;
+            
+            modalContent.innerHTML = `
+                <h2 style="color:var(--accent); margin: 0 0 20px 0;">🎯 Game Over!</h2>
+                <div style="background:#0e1520; padding:15px; border-radius:8px; margin:15px 0;">
+                    <div><strong>Score:</strong> ${gameState.score}</div>
+                    <div><strong>Correct:</strong> ${gameState.correctGuesses}/${gameState.totalGames}</div>
+                    <div><strong>Success Rate:</strong> ${gameState.totalGames > 0 ? Math.round((gameState.correctGuesses / gameState.totalGames) * 100) : 0}%</div>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center;">
+                    <button onclick="location.reload()" style="background:var(--accent); color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer;">Play Again</button>
+                    <button onclick="showLeaderboard()" style="background:var(--accent-2); color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer;">Leaderboard</button>
+                </div>
+            `;
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+        }
+
+        async function loadRandomPhoto() {
+            if (!gameState.gameStarted) {
+                document.getElementById('game-area').innerHTML = `
+                    <div style="text-align:center; color:var(--muted);">
+                        <h3>🚀 Mars Camera Guessing Game</h3>
+                        <p>Look at NASA Mars rover photos and guess which camera took them!</p>
+                        <div style="margin:20px 0; padding:15px; background:#0e1520; border-radius:8px;">
+                            <strong>📋 Game Rules:</strong><br>
+                            • Answer 10 questions in 60 seconds<br>
+                            • Each correct guess: +100 points<br>
+                            • Each wrong guess: -50 points<br>
+                            • Aim for the highest score!
+                        </div>
+                        <div style="color:var(--accent-2); font-weight:600;">Click the "🚀 Start Game" button to begin</div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (gameState.gameEnded) return;
+
+            gameState.isLoading = true;
+            const gameArea = document.getElementById('game-area');
+            
+            try {
+                // Select random API URL
+                const randomUrl = API_URLS[Math.floor(Math.random() * API_URLS.length)];
+                
+                const response = await fetch(randomUrl);
+                const data = await response.json();
+                
+                if (data.photos && data.photos.length > 0) {
+                    const randomPhoto = data.photos[Math.floor(Math.random() * data.photos.length)];
+                    gameState.currentPhoto = randomPhoto;
+                    showCameraGuessGame(randomPhoto);
+                } else {
+                    throw new Error('Photo not found');
+                }
+            } catch (error) {
+                gameArea.innerHTML = `
+                    <div class="game-loading">
+                        ❌ Failed to load photo: ${error.message}
+                        <br><button onclick="loadRandomPhoto()" style="margin-top:10px; background:var(--accent); color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer;">Try Again</button>
+                    </div>
+                `;
+            }
+            
+            gameState.isLoading = false;
+        }
+
+        function showCameraGuessGame(photo) {
+            const gameArea = document.getElementById('game-area');
+            
+            // Prepare camera options (correct + 3 wrong)
+            const correctCamera = photo.camera.name;
+            const otherCameras = Object.keys(CAMERA_NAMES).filter(cam => cam !== correctCamera);
+            const shuffledOther = otherCameras.sort(() => Math.random() - 0.5).slice(0, 3);
+            
+            const options = [correctCamera, ...shuffledOther].sort(() => Math.random() - 0.5);
+            gameState.currentOptions = options;
+            
+            gameArea.innerHTML = `
+                <div class="photo-container">
+                    <img src="${photo.img_src}" alt="Mars Photo" class="game-photo" />
+                </div>
+                
+                <div class="photo-info">
+                    <strong>Rover:</strong> ${photo.rover.name} | 
+                    <strong>Date:</strong> ${photo.earth_date}
+                </div>
+                
+                <div class="photo-info">
+                    Which camera might have taken this photo?
+                </div>
+                
+                <div class="camera-options">
+                    ${options.map(cam => `
+                        <button class="camera-btn" data-camera="${cam}">
+                            ${cam}: ${CAMERA_NAMES[cam] || cam}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showCollectionMode(photo) {
+            const gameArea = document.getElementById('game-area');
+            const cameraName = photo.camera.name;
+            const isRare = photo.sol < 100; // Sol < 100 olanlar nadir
+            const isCollected = gameState.cameraCollection[cameraName] > 0;
+            
+            gameArea.innerHTML = `
+                <div class="photo-container">
+                    <img src="${photo.img_src}" alt="Mars Photo" class="game-photo" />
+                </div>
+                
+                <div class="photo-info">
+                    <strong>Kamera:</strong> ${cameraName} | 
+                    <strong>Rover:</strong> ${photo.rover.name}<br>
+                    <strong>Tarih:</strong> ${photo.earth_date} | 
+                    <strong>Sol:</strong> ${photo.sol}
+                </div>
+                
+                <div class="collection-controls">
+                    <button class="collect-btn" ${isCollected ? 'disabled' : ''}>
+                        ${isCollected ? '✅ Already Collected' : '📸 Collect Card'}
+                    </button>
+                    <button class="collect-btn" onclick="loadRandomPhoto()">
+                        🔄 New Photo
+                    </button>
+                </div>
+                
+                ${isRare ? '<div style="color:#ffd700; font-weight:600;">⭐ Nadir Kart!</div>' : ''}
+            `;
+        }
+
+        function handleGuess(selectedText) {
+            const selectedCamera = selectedText.split(':')[0].trim();
+            const buttons = document.querySelectorAll('.camera-btn');
+            
+            // Disable buttons
+            buttons.forEach(btn => btn.disabled = true);
+            
+            // Find correct answer
+            const correctCamera = gameState.currentPhoto.camera.name;
+            let isCorrect = selectedCamera === correctCamera;
+            
+            // Debug logs
+            console.log('Selected camera:', selectedCamera);
+            console.log('Correct camera:', correctCamera);
+            console.log('Match status:', isCorrect);
+            
+            // Show results
+            buttons.forEach(btn => {
+                const cam = btn.dataset.camera;
+                if (cam === correctCamera) {
+                    btn.classList.add('correct');
+                } else if (cam === selectedCamera && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+            });
+            
+            // Update scores
+            gameState.totalGames++;
+            gameState.questionsRemaining--;
+            if (isCorrect) {
+                gameState.score += 100;
+                gameState.correctGuesses++;
+            } else {
+                gameState.score = Math.max(0, gameState.score - 50);
+                gameState.wrongGuesses++;
+            }
+            
+            updateStats();
+            updateCollectionDisplay();
+            
+            // End game if questions finished or time is up
+            if (gameState.questionsRemaining <= 0 || gameState.timeRemaining <= 0) {
+                setTimeout(() => endGame(), 1000);
+            } else {
+                // Load new photo after 2 seconds
+                setTimeout(() => {
+                    if (!gameState.gameEnded) loadRandomPhoto();
+                }, 2000);
+            }
+        }
+
+        async function collectPhoto() {
+            if (!gameState.currentPhoto) return;
+            
+            const cameraName = gameState.currentPhoto.camera.name;
+            
+            // Add card to collection
+            if (!gameState.cameraCollection[cameraName]) {
+                gameState.cameraCollection[cameraName] = 0;
+            }
+            gameState.cameraCollection[cameraName]++;
+            gameState.collectedCards++;
+            
+            // Rare card check
+            const isRare = gameState.currentPhoto.sol < 100;
+            if (isRare) {
+                gameState.rareCards++;
+                gameState.score += 500; // Rare card bonus
+            } else {
+                gameState.score += 50; // Normal card points
+            }
+            
+            updateStats();
+            updateCollectionDisplay();
+            
+            // Load new photo after 2 seconds
+            setTimeout(() => {
+                loadRandomPhoto();
+            }, 2000);
+        }
+
+        function updateStats() {
+            document.getElementById('score').textContent = gameState.score;
+            document.getElementById('correct-guesses').textContent = gameState.correctGuesses;
+            document.getElementById('wrong-guesses').textContent = gameState.wrongGuesses;
+            document.getElementById('total-games').textContent = gameState.totalGames;
+            document.getElementById('time-remaining').textContent = gameState.timeRemaining + 's';
+            document.getElementById('questions-remaining').textContent = gameState.questionsRemaining;
+            
+            const successRate = gameState.totalGames > 0 ? 
+                Math.round((gameState.correctGuesses / gameState.totalGames) * 100) : 0;
+            document.getElementById('success-rate').textContent = successRate + '%';
+            
+            // Debug
+            console.log('Current scores:', {
+                score: gameState.score,
+                correct: gameState.correctGuesses,
+                wrong: gameState.wrongGuesses,
+                total: gameState.totalGames,
+                rate: successRate + '%',
+                timeRemaining: gameState.timeRemaining,
+                questionsRemaining: gameState.questionsRemaining
+            });
+        }
+
+        function updateCollectionDisplay() {
+            const container = document.getElementById('achievements');
+            const achievements = [];
+            
+            if (gameState.correctGuesses >= 5) {
+                achievements.push('🎯 5 Correct Guesses');
+        }
+        if (gameState.correctGuesses >= 10) {
+            achievements.push('🏆 10 Correct Guesses');
+        }
+        if (gameState.score >= 1000) {
+            achievements.push('💫 1000+ Points');
+        }
+        if (gameState.totalGames >= 20) {
+            achievements.push('🚀 Experienced Explorer');
+            }
+            
+            if (achievements.length === 0) {
+                container.innerHTML = '<div style="color:var(--muted); text-align:center;">No achievements yet</div>';
+            } else {
+                container.innerHTML = achievements.map(item => 
+                    `<div style="background:#0e1520; border:1px solid #1d2a3c; border-radius:8px; padding:8px; margin-bottom:8px; font-size:0.85rem;">${item}</div>`
+                ).join('');
+            }
+        }
+
+        function loadGameData() {
+            // Load saved data from localStorage
+            try {
+                const saved = JSON.parse(localStorage.getItem('marsQuizGame') || '{}');
+                Object.assign(gameState, saved);
+                updateStats();
+                updateCollectionDisplay();
+            } catch (e) {
+                console.log('No saved data found, starting new game.');
+            }
+        }
+
+        function saveGameData() {
+            // Oyun verilerini localStorage'a kaydet
+            localStorage.setItem('marsQuizGame', JSON.stringify({
+                score: gameState.score,
+                correctGuesses: gameState.correctGuesses,
+                wrongGuesses: gameState.wrongGuesses,
+                totalGames: gameState.totalGames
+            }));
+        }
+
+        function saveScoreToLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('marsQuizLeaderboard') || '[]');
+            const playerName = prompt('🏆 Congratulations! Enter your name (Will appear on the leaderboard):') || 'Anonymous Player';
+            
+            leaderboard.push({
+                name: playerName,
+                score: gameState.score,
+                correctGuesses: gameState.correctGuesses,
+                totalGames: gameState.totalGames,
+                date: new Date().toLocaleDateString('tr-TR')
+            });
+            
+            // Sort by highest scores (maximum 10)
+            leaderboard.sort((a, b) => b.score - a.score);
+            leaderboard.splice(10); // Sadece top 10
+            
+            localStorage.setItem('marsQuizLeaderboard', JSON.stringify(leaderboard));
+        }
+
+        function showLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('marsQuizLeaderboard') || '[]');
+            
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: var(--panel);
+                border: 2px solid var(--accent);
+                border-radius: 16px;
+                padding: 30px;
+                max-width: 600px;
+                text-align: center;
+                color: var(--text);
+                font-family: 'Oxanium', sans-serif;
+                max-height: 80vh;
+                overflow-y: auto;
+            `;
+            
+            if (leaderboard.length === 0) {
+                modalContent.innerHTML = `
+                    <h2 style="color:var(--accent); margin: 0 0 20px 0;">📊 Leaderboard</h2>
+                    <p style="color:var(--muted);">No scores recorded yet. Be the first one!</p>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background:var(--accent); color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer; margin-top:20px;">Close</button>
+                `;
+            } else {
+                modalContent.innerHTML = `
+                    <h2 style="color:var(--accent); margin: 0 0 20px 0;">🏆 Leaderboard</h2>
+                    <div style="text-align:left;">
+                        ${leaderboard.map((entry, index) => `
+                            <div style="display:flex; justify-content:space-between; background:#0e1520; margin:8px 0; padding:12px; border-radius:8px; ${index === 0 ? 'border: 2px solid #ffd700;' : ''}">
+                                <div style="font-weight:600; ${index === 0 ? 'color:#ffd700;' : ''}">
+                                    ${index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '#' + (index + 1)} ${entry.name}
+                                </div>
+                                <div style="color:var(--accent-2); font-size:1.1em; font-weight:700;">${entry.score}</div>
+                                <div style="font-size:0.8rem; color:var(--muted);">${entry.correctGuesses}/${entry.totalGames} ${entry.date}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background:var(--accent); color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer; margin-top:20px;">Kapat</button>
+                `;
+            }
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+        }
+
+        // Save data when page closes
+        window.addEventListener('beforeunload', saveGameData);
+
+        // Load new photo with Esc key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !gameState.isLoading) {
+                loadRandomPhoto();
+            }
+        });
+
+        // Start the game
+        initGame();
+    </script>
+</body>
+</html>
